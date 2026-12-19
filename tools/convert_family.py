@@ -70,6 +70,14 @@ def main():
         n = sum(1 for _ in os.walk(os.path.join(tmp, folder)))
         if bad:
             sys.exit("%s: not identical to the release: %s" % (k, bad[:5]))
+        # Sounds mode tile + Track Edit icon (MPC Plugin SDK 1.2, docs/plugin-images.md), added after the identity check: new files only
+        bi = os.path.join(ROOT, "ports", k, "browser_images")
+        if os.path.isdir(bi):
+            dst = os.path.join(tmp, folder, "Plugin Skins", "browser_images")
+            os.makedirs(dst, exist_ok=True)
+            for f in ("soundsmode.png", "trackedit.png"):
+                if os.path.exists(os.path.join(bi, f)):
+                    shutil.copyfile(os.path.join(bi, f), os.path.join(dst, f))
         zout = os.path.join(OUT, "%s-%s-VST2-Plugins.zip" % (stem.rsplit("-", 1)[0], NEW[k]))
         with zipfile.ZipFile(zout, "w", zipfile.ZIP_DEFLATED) as z:
             for d, _, fs in os.walk(os.path.join(tmp, folder)):
