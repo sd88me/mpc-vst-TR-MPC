@@ -1,17 +1,41 @@
 [
  {
+  "id": "tr-mpc",
   "version": "1.0.0",
   "device": "Akai Force",
   "firmware": "MPC OS 3.9.1",
   "date": "2026-10-10"
  },
  {
+  "id": "tr-6w6",
   "version": "1.1.1",
   "device": "Akai Force",
   "firmware": "MPC OS 3.9.1",
   "date": "2026-10-10"
  },
  {
+  "id": "tr-8w8",
+  "version": "1.1.1",
+  "device": "Akai Force",
+  "firmware": "MPC OS 3.9.1",
+  "date": "2026-10-10"
+ },
+ {
+  "id": "tr-9w9",
+  "version": "1.1.1",
+  "device": "Akai Force",
+  "firmware": "MPC OS 3.9.1",
+  "date": "2026-10-10"
+ },
+ {
+  "id": "tr-cw78",
+  "version": "1.1.1",
+  "device": "Akai Force",
+  "firmware": "MPC OS 3.9.1",
+  "date": "2026-10-10"
+ },
+ {
+  "id": "tr-mpc",
   "version": "1.0.2",
   "device": "Akai Force",
   "firmware": "MPC OS 3.9.1",
@@ -19,6 +43,7 @@
   "note": "TR-MPC (modular kit): slots reskin when the voice changes."
  },
  {
+  "id": "tr-6w6",
   "version": "1.2.0",
   "device": "Akai Force",
   "firmware": "MPC OS 3.9.1",
@@ -26,13 +51,63 @@
   "note": "6W6, 8W8, 9W9, CW-78: realistic skins with Q-Link columns."
  },
  {
+  "id": "tr-8w8",
   "version": "1.2.0",
-  "device": "MPC Live III",
+  "device": "Akai Force",
+  "firmware": "MPC OS 3.9.1",
+  "date": "2026-11-02",
+  "note": "6W6, 8W8, 9W9, CW-78: realistic skins with Q-Link columns."
+ },
+ {
+  "id": "tr-9w9",
+  "version": "1.2.0",
+  "device": "Akai Force",
+  "firmware": "MPC OS 3.9.1",
+  "date": "2026-11-02",
+  "note": "6W6, 8W8, 9W9, CW-78: realistic skins with Q-Link columns."
+ },
+ {
+  "id": "tr-cw78",
+  "version": "1.2.0",
+  "device": "Akai Force",
+  "firmware": "MPC OS 3.9.1",
+  "date": "2026-11-02",
+  "note": "6W6, 8W8, 9W9, CW-78: realistic skins with Q-Link columns."
+ },
+ {
+  "id": "tr-6w6",
+  "version": "1.2.0",
+  "device": "MPC Live III (Gen2)",
   "firmware": "MPC OS 3.10",
   "date": "2026-11-02",
   "note": "6W6, 8W8, 9W9, CW-78: realistic skins with Q-Link columns."
  },
  {
+  "id": "tr-8w8",
+  "version": "1.2.0",
+  "device": "MPC Live III (Gen2)",
+  "firmware": "MPC OS 3.10",
+  "date": "2026-11-02",
+  "note": "6W6, 8W8, 9W9, CW-78: realistic skins with Q-Link columns."
+ },
+ {
+  "id": "tr-9w9",
+  "version": "1.2.0",
+  "device": "MPC Live III (Gen2)",
+  "firmware": "MPC OS 3.10",
+  "date": "2026-11-02",
+  "note": "6W6, 8W8, 9W9, CW-78: realistic skins with Q-Link columns."
+ },
+ {
+  "id": "tr-cw78",
+  "version": "1.2.0",
+  "device": "MPC Live III (Gen2)",
+  "firmware": "MPC OS 3.10",
+  "date": "2026-11-02",
+  "note": "6W6, 8W8, 9W9, CW-78: realistic skins with Q-Link columns."
+ },
+ {
+  "id": "tr-mpc",
   "version": "1.1.0",
   "device": "Akai Force",
   "firmware": "MPC OS 3.9.1",
@@ -40,29 +115,49 @@
   "note": "TR-MPC and Tap FX: slot modules in the kits' looks, VOICES Q-Link page."
  },
  {
+  "id": "tr-mpc-tap-fx",
   "version": "1.1.0",
-  "device": "MPC Live III",
+  "device": "Akai Force",
+  "firmware": "MPC OS 3.9.1",
+  "date": "2026-11-02",
+  "note": "TR-MPC and Tap FX: slot modules in the kits' looks, VOICES Q-Link page."
+ },
+ {
+  "id": "tr-mpc",
+  "version": "1.1.0",
+  "device": "MPC Live III (Gen2)",
   "firmware": "MPC OS 3.10",
   "date": "2026-11-02",
   "note": "TR-MPC and Tap FX: slot modules in the kits' looks, VOICES Q-Link page."
  },
  {
+  "id": "tr-mpc-tap-fx",
+  "version": "1.1.0",
+  "device": "MPC Live III (Gen2)",
+  "firmware": "MPC OS 3.10",
+  "date": "2026-11-02",
+  "note": "TR-MPC and Tap FX: slot modules in the kits' looks, VOICES Q-Link page."
+ },
+ {
+  "id": "tr-8x8",
   "version": "1.0.1",
-  "device": "MPC Live III",
+  "device": "MPC Live III (Gen2)",
   "firmware": "MPC OS 3.10.1",
   "date": "2026-11-21",
   "note": "8X8: loads from the release zip, plays 16 simultaneous voices, panel and FX/MASTER (Latency) draw correctly."
  },
  {
+  "id": "tr-9x9",
   "version": "1.0.1",
-  "device": "MPC Live III",
+  "device": "MPC Live III (Gen2)",
   "firmware": "MPC OS 3.10.1",
   "date": "2026-11-21",
   "note": "9X9: loads with the user's own 909 ROMs, plays 16 simultaneous voices (one late block at Latency 2 under that worst case), panel draws correctly."
  },
  {
+  "id": "tr-mpc",
   "version": "1.3.0",
-  "device": "MPC Live III",
+  "device": "MPC Live III (Gen2)",
   "firmware": "MPC OS 3.10.1",
   "date": "2026-11-21",
   "note": "TR-MPC: loads with the Gen2 8X8/9X9 panels, factory presets F01/F03/F07 apply, user preset save and delete work (kept in engine/user)."
