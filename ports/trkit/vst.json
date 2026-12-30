@@ -72,6 +72,7 @@
     "HAS_LFO_BPM": 1
   },
   "layout": "layout.conf",
+  "skin_post": "skin_post.py",
   "art": "html",
   "programs": {
     "param": "preset"
