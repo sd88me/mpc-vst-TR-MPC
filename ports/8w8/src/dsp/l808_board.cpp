@@ -53,26 +53,35 @@ enum { L_BD, L_SD, L_LT, L_MT, L_HT, L_LC, L_MC, L_HC, L_RS, L_CL, L_MA, L_CP, L
  * parts as built, multiplied (DECAY_UP) or divided (DECAY_DOWN) depending on which way the part
  * lengthens the note. Bases are Lemus's fitted unit (unitCalibration) where it sets them, else the
  * netlist's value (the late "PORTION CHANGED" snare caps for C58/C61).
+ *
+ * RING is the toms', congas' and claves' resonator feedback resistor, where a SMALLER value rings longer and too small a
+ * value never stops (the resonator oscillates). Above the default the pot goes down to `floor` x base and no further; below
+ * it the resistor goes up to 2^(2 default) x base. The floors sit on the stable side of the onset measured with
+ * tools/l808_knobs (lc x0.80, hc x0.75, mc under x0.70, claves near x0.8; the toms have more room). The claves' mute
+ * (C113) cuts them at ~33 ms, so their Decay scales it too.
+ *
+ * A part's key is "<owner>.<part>", the owner as VoiceBoard loads the netlist: the maracas' netlist (ma.cir) is loaded
+ * as the clap's, so its parts are "cp.*". A key no netlist takes is dropped without a word.
  */
-enum Kind { TUNE_C, DECAY_UP, DECAY_DOWN };
-struct Mod { int lane; const char *key; double base; Kind kind; };
+enum Kind { TUNE_C, DECAY_UP, DECAY_DOWN, RING };
+struct Mod { int lane; const char *key; double base; Kind kind; double floor = 0; }; /* floor: RING only */
 const Mod kMods[] = {
     {L_BD, "bd.c41", 0.015e-6, TUNE_C}, {L_BD, "bd.c42", 0.015e-6, TUNE_C},
     {L_SD, "sd.c57", 0.0068e-6, TUNE_C}, {L_SD, "sd.c58", 0.056e-6, TUNE_C},
     {L_SD, "sd.c59", 0.027e-6, TUNE_C}, {L_SD, "sd.c60", 0.0068e-6, TUNE_C},
     {L_SD, "sd.c61", 0.015e-6, TUNE_C},
-    {L_LT, "lt.r230", 838e3, DECAY_UP}, {L_MT, "mt.r259", 862.3e3, DECAY_UP},
-    {L_HT, "ht.r286", 850.6e3, DECAY_UP},
-    {L_LC, "lt.r230", 838e3, DECAY_UP}, {L_MC, "mt.r259", 862.3e3, DECAY_UP},
-    {L_HC, "ht.r286", 850.6e3, DECAY_UP},
+    {L_LT, "lt.r230", 838e3, RING, 0.53}, {L_MT, "mt.r259", 862.3e3, RING, 0.52},
+    {L_HT, "ht.r286", 850.6e3, RING, 0.52},
+    {L_LC, "lt.r230", 838e3, RING, 0.85}, {L_MC, "mt.r259", 862.3e3, RING, 0.73},
+    {L_HC, "ht.r286", 850.6e3, RING, 0.82},
     {L_RS, "rs.c116", 0.0047e-6, TUNE_C}, {L_RS, "rs.c115", 0.0047e-6, TUNE_C},
     {L_RS, "rs.c119", 2.213e-9, TUNE_C}, {L_RS, "rs.c117", 2.318e-9, TUNE_C},
     {L_RS, "rs.c118", 2.35e-9, TUNE_C}, {L_RS, "rs.c24", 0.47e-6, DECAY_UP},
     {L_CL, "rs.c119", 2.213e-9, TUNE_C}, {L_CL, "rs.c117", 2.318e-9, TUNE_C},
-    {L_CL, "rs.r313", 500e3, DECAY_UP},
-    {L_MA, "ma.c131", 0.01e-6, TUNE_C}, {L_MA, "ma.c132", 0.001e-6, TUNE_C},
-    {L_MA, "ma.c133", 0.001e-6, TUNE_C},
-    {L_MA, "ma.c135", 0.1e-6, DECAY_UP}, {L_MA, "ma.c134", 0.033e-6, DECAY_UP},
+    {L_CL, "rs.r313", 500e3, RING, 0.90}, {L_CL, "rs.c113", 36e-9, DECAY_UP},
+    {L_MA, "cp.c131", 0.01e-6, TUNE_C}, {L_MA, "cp.c132", 0.001e-6, TUNE_C},
+    {L_MA, "cp.c133", 0.001e-6, TUNE_C},
+    {L_MA, "cp.c135", 0.1e-6, DECAY_UP}, {L_MA, "cp.c134", 0.033e-6, DECAY_UP},
     {L_CP, "cp.c128", 5.64e-9, TUNE_C}, {L_CP, "cp.c129", 5.05e-9, TUNE_C},
     {L_CP, "cp.c138", 56.4e-9, DECAY_UP},
     {L_CB, "cb.c9", 0.47e-6, DECAY_UP}, {L_CB, "cb.c34", 1.13e-6, DECAY_UP},
@@ -275,6 +284,11 @@ struct Engine::Impl {
             case TUNE_C: v = m.base / quant(k.ratio); break;
             case DECAY_UP: v = m.base * quant(d); break;
             case DECAY_DOWN: v = m.base / quant(d); break;
+            case RING: {
+                const double pot = k.decay, def = k.decayDef;
+                v = m.base * quant(pot > def ? std::pow(m.floor, (pot - def) / (1.0 - def)) : 1.0 / d);
+                break;
+            }
             }
 #endif
             s.part[i] = v;
