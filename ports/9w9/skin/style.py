@@ -26,7 +26,7 @@ STYLE = dict(
             "hc": ("HandClap", "HAND CLAP"), "chh": ("ClosedHat", "CLOSED HAT"), "ohh": ("OpenHat", "OPEN HAT"),
             "rc": ("Ride", "RIDE"), "cr": ("Crash", "CRASH")},
     tabs=[("BD - MT", ["bd_c", "sd_c", "lt_c", "mt_c"]), ("HT - CH", ["ht_c", "rs", "hc", "chh"]),
-          ("OH - CR", ["ohh", "rc", "cr"])],
+          ("OH - CR", ["ohh", "cr", "rc"])],   # crash before ride, as on the 909 and on pads A10/A11
     fx=[("rev", ["rev_level", "rev_decay", "rev_tone", "rev_hpf"], []),
         ("dly", ["dly_level", "dly_time", "dly_fdbk", "dly_tone"], ["dly_hpf"]),
         ("master", ["volume", "master_drive", "master_dist", "master_comp"], []),
